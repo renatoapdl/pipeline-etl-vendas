@@ -216,6 +216,20 @@ Os arquivos estão em [sql/](sql/).
 | 09 | [09_running_total_categoria.sql](sql/09_running_total_categoria.sql) | Receita acumulada por categoria ao longo dos meses (`SUM() OVER`). |
 | 10 | [10_reconciliacao_gold_silver.sql](sql/10_reconciliacao_gold_silver.sql) | Reconciliação Gold × Silver das somas (diferença `0,00`). |
 
+### Consultas BI no SQLite
+
+O banco `data/gold/olist_gold.db` é gerado pela etapa `[7]` do `etl/run.py` e consumido por cinco consultas em [sql/](sql/):
+
+| BI | Arquivo | Objetivo |
+|---|---|---|
+| 01 | [bi_01_receita_mensal.sql](sql/bi_01_receita_mensal.sql) | Receita mensal por `ano_mes`. |
+| 02 | [bi_02_top_categorias.sql](sql/bi_02_top_categorias.sql) | Top 10 categorias por receita (produtos + frete). |
+| 03 | [bi_03_ticket_por_pagamento.sql](sql/bi_03_ticket_por_pagamento.sql) | Volume e ticket médio por meio de pagamento. |
+| 04 | [bi_04_vendedores_por_estado.sql](sql/bi_04_vendedores_por_estado.sql) | Receita e vendedores por estado do vendedor. |
+| 05 | [bi_05_reconcilicao_gold.sql](sql/bi_05_reconcilicao_gold.sql) | Somas do Gold contra referências validadas (diferença `0,00`). |
+
+Os valores de referência da BI 05 vêm da reconciliação Silver × Gold reproduzida por [10_reconciliacao_gold_silver.sql](sql/10_reconciliacao_gold_silver.sql). Como o `.db` não contém a Silver, eles ficam congelados na CTE `referencias`.
+
 ### Validações no Databricks CE
 
 
